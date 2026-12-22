@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ironside: a VR metalworking game</title>
+<meta name="description" content="Weld, cut, grind and forge with your own hands in Ironside, a cartoony VR metalworking game by SquidyVR. Play solo or with up to three friends.">
+<meta property="og:title" content="Ironside">
+<meta property="og:description" content="A cartoony VR metalworking game. Weld, cut, grind and forge with your own hands.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://squidydev.github.io/ironside/img/cover.jpg">
+<meta name="theme-color" content="#13182a">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<script>
+  // STORE LINKS: paste each store page between the quotes when it's live.
+  // While one is empty, the site says "Coming soon" for that store.
+  const STORES = {
+    meta:  "",
+    steam: ""
+  };
+</script>
+</head>
+<body>
+<header class="top">
+  <a href="./"><img src="img/wordmark.png" width="900" height="195" alt="Ironside home"></a>
+  <nav><a href="#game">The game</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <picture>
+    <source media="(max-width:760px)" srcset="img/portrait.jpg">
+    <img src="img/hero.jpg" width="2000" height="600" alt="A cheerful blacksmith in goggles hammers a glowing sword beside a lit forge, with the Ironside logo">
+  </picture>
+</div>
+
+<section class="band pitch" id="get">
+  <div class="in">
+    <div>
+      <h1>Turn scrap into swords, signs and sculptures</h1>
+      <p>Grandpa left you his garage, a rusty truck and a town full of people who need things fixed. Ironside is a cartoony VR metalworking game where you do the work with your own hands.</p>
+    </div>
+    <div class="stores">
+      <div class="store" data-store="meta"><small>Coming soon to</small>Meta Quest</div>
+      <div class="store" data-store="steam"><small>Coming soon to</small>Steam</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="game">
+  <div class="in">
+    <div class="row">
+      <img src="img/forge.jpg" width="1600" height="900" loading="lazy" alt="Hammering a glowing sword on the anvil">
+      <div><h2>Forge blades</h2><p>Heat a bar until it glows, then hammer it into a knife, a spear or a longsword before it cools.</p></div>
+    </div>
+    <div class="row">
+      <img src="img/weld.jpg" width="1600" height="900" loading="lazy" alt="Welding a truck frame at the workbench">
+      <div><h2>Weld and cut for pay</h2><p>Pick work from the job board, trace the pattern with a cutting torch and run a steady weld. Better work earns a better grade and better pay.</p></div>
+    </div>
+    <div class="row">
+      <img src="img/town.jpg" width="1600" height="900" loading="lazy" alt="Your truck parked outside Grandpa's Garage in the town of Sparkton">
+      <div><h2>Grow your shop</h2><p>Start in Grandpa's Garage, save up for Main Street Fab, then move into Ironside Works. Each shop brings better tools and tougher jobs, and the last one comes with an apprentice.</p></div>
+    </div>
+    <div class="row">
+      <img src="img/drive.jpg" width="1600" height="900" loading="lazy" alt="Driving the truck down Main Street">
+      <div><h2>Drive around Sparkton</h2><p>Take your truck through town. Fuel up at the gas station, grab a meal at the diner and stock up at the metal supply store.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band crew">
+  <div class="in">
+    <h2>Bring up to three friends</h2>
+    <p>Host a co-op game and share the code. Work together with voice chat, and mute or report any player from the crew board. Or switch to sandbox mode, with free metal and every shop unlocked, and build whatever you like.</p>
+  </div>
+</section>
+
+<section class="band facts" id="contact">
+  <div class="in">
+    <h2>Good to know</h2>
+    <dl>
+      <div><dt>Players</dt><dd>1 to 4, solo or online co-op</dd></div>
+      <div><dt>Controls</dt><dd>VR headset with motion controllers</dd></div>
+      <div><dt>Internet</dt><dd>Needed for co-op and saved progress</dd></div>
+      <div><dt>Ages</dt><dd>Made for players 13 and over</dd></div>
+      <div><dt>Help and support</dt><dd><a href="mailto:bjm3609dev@gmail.com">bjm3609dev@gmail.com</a></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer><div class="in">
+  <nav><a href="privacy/">Privacy policy</a><a href="mailto:bjm3609dev@gmail.com">Support</a></nav>
+  <span>© 2026 SquidyVR</span>
+</div></footer>
+
+<script>
+for (const box of document.querySelectorAll("[data-store]")) {
+  const url = STORES[box.dataset.store].trim();
+  if (!url.startsWith("https://")) continue;
+  const link = document.createElement("a");
+  link.className = "store";
+  link.href = url;
+  link.innerHTML = box.innerHTML;
+  link.querySelector("small").textContent = box.dataset.store === "meta" ? "Get it for" : "Get it on";
+  box.replaceWith(link);
+}
+</script>
+</body>
+</html>
