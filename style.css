@@ -35,6 +35,8 @@ a.store:hover{background:#2c3354}
 .crew{background:var(--fire);color:#fff}
 .crew .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center}
 .crew p{font-size:18px}
+.join{display:inline-flex;align-items:center;min-height:52px;margin-top:22px;padding:0 26px;border-radius:14px;background:#1b1f30;color:#fff;text-decoration:none;font:600 20px Chakra,sans-serif}
+.join:hover{background:#2c3354}
 .facts{background:var(--deep)}
 .facts dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px 40px;margin:28px 0 0}
 dt{font:600 17px Chakra,sans-serif;color:var(--gold)}
