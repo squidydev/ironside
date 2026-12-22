@@ -55,9 +55,10 @@ th{font-family:Chakra,sans-serif}
 @media(max-width:760px){
  .pitch .in,.row,.row:nth-child(even),.crew .in{grid-template-columns:minmax(0,1fr)}
  .row:nth-child(even) img{order:0}
- .hero img{height:auto;aspect-ratio:7/10;max-height:74vh;object-position:50% 40%}
  .top img{height:32px}
 }
+@media(max-width:1000px){.hero img{height:auto;aspect-ratio:16/9}}
+@media(max-width:520px){.hero img{aspect-ratio:7/10}}
 @media(max-width:560px){
  tr:first-child:has(th){display:none}
  tr{display:block;padding:12px 0;border-bottom:1px solid #39415f}
